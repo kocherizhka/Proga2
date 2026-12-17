@@ -154,7 +154,7 @@ void stage7(std::array<int, N> m) {
 	us = 0;
 	t1 = std::chrono::steady_clock::now();
 	for (int i = 0; i < 5; i++) {
-		kou = binSearch(n, a);
+		kou = linSearch(n, a);
 	}
 	t2 = std::chrono::steady_clock::now();
 	us += std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();
@@ -181,7 +181,7 @@ void stage8(std::array<int, N> m) {
 		std::array<int, N> sw = m;
 		auto t1 = std::chrono::steady_clock::now();
 		for (int i = 0; i < 100000; i++) {
-			m = swaped(sw, a, b);
+			std::swap(m[a], m[b]);
 		}
 		auto t2 = std::chrono::steady_clock::now();
 		int us = std::chrono::duration_cast<std::chrono::microseconds>(t2 - t1).count();

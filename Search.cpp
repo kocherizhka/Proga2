@@ -125,9 +125,3 @@ int linSearch(const std::array<int, N>& n, int a) {
 	}
 	return -1;
 }
-
-std::array<int, N> swaped(std::array<int, N> n, int i, int j) {
-
-	std::swap(n[i], n[j]);
-	return n;
-}

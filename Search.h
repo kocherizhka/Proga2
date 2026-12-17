@@ -10,4 +10,3 @@ int counted(const std::array<int, N>& n, int a, int b);
 int bin(const std::array<int, N>& n, int a, int b);
 int binSearch(const std::array<int, N>& n, int a);
 int linSearch(const std::array<int, N>& n, int a);
-std::array<int, N> swaped(std::array<int, N> n, int i, int j);
