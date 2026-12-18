@@ -41,7 +41,7 @@ std::vector<int> searchIndSort(const std::array<int, N>& n, int mid) {
 int counted(const std::array<int, N>& n, int a, int b) {
 	int k = 0;
 	for (int i = 0; i < N; i++) {
-		if (n[i] < a && n[i] > b) {
+		if (n[i] < a || n[i] > b) {
 			k++;
 		}
 	}
@@ -56,9 +56,9 @@ int bin(const std::array<int, N>& n, int a, int b) {
 	bool fa = false;
 	while (l <= r) {
 		mida = (l + (r - l) / 2);
-		if (n[mida] == a) {
-			while (mida >= 0 && n[mida] == a) {
-				mida--;
+		if (n[mida] == a && mida != 0) {
+			while (mida < N && n[mida - 1] == a) {
+				mida++;
 			}
 			fa = true;
 			break;
@@ -70,16 +70,16 @@ int bin(const std::array<int, N>& n, int a, int b) {
 			l = mida + 1;
 		}
 	}
-	if (!fa) { mida = r; }
+	if (!fa) { mida = l; }
 	l = 0;
 	r = N - 1;
 	int midb;
 	bool fb = false;
 	while (l <= r) {
 		midb = (l + (r - l) / 2);
-		if (n[midb] == b) {
-			while (midb < N && n[midb] == b) {
-				midb++;
+		if (n[midb] == b && midb != N - 1) {
+			while (midb >= 0 && n[midb + 1] == b) {
+				midb--;
 			}
 			fb = true;
 			break;
@@ -91,8 +91,8 @@ int bin(const std::array<int, N>& n, int a, int b) {
 			l = midb + 1;
 		}
 	}
-	if (!fb) { midb = l; }
-	k = mida - midb + 1;
+	if (!fb) { midb = l - 1; }
+	k = mida + (N - midb - 1);
 	if (k < 0) {
 		return 0;
 	}
