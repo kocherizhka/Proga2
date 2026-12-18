@@ -71,6 +71,7 @@ int bin(const std::array<int, N>& n, int a, int b) {
 		}
 	}
 	if (!fa) { mida = l; }
+	if (a == n[0]) {mida = 0;}
 	l = 0;
 	r = N - 1;
 	int midb;
@@ -92,6 +93,7 @@ int bin(const std::array<int, N>& n, int a, int b) {
 		}
 	}
 	if (!fb) { midb = l - 1; }
+	if (b == n[N - 1]) { midb = N - 1; }
 	k = mida + (N - midb - 1);
 	if (k < 0) {
 		return 0;
